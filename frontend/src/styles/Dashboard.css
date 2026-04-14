@@ -1,6 +1,6 @@
 /* Enhanced Mobile Responsive Dashboard */
 .dashboard-page { 
-    padding: 0 0 20px; 
+    padding: 88px 0 20px; 
     min-height: 100vh; 
 }
 
@@ -472,7 +472,7 @@ th {
 
 @media (max-width: 768px) {
     .dashboard-page { 
-        padding: 0 0 15px; 
+        padding: 88px 0 15px; 
     }
     
     .dashboard-header {
@@ -546,7 +546,7 @@ th {
 
 @media (max-width: 640px) {
     .dashboard-page { 
-        padding: 0 0 15px; 
+        padding: 88px 0 15px; 
     }
     
     .dashboard-header { 
