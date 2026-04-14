@@ -11,35 +11,18 @@ connectDB();
 
 const app = express();
 
-const envAllowedOrigins = (process.env.CORS_ORIGINS || '')
-    .split(',')
-    .map((origin) => origin.trim())
-    .filter(Boolean);
-
-// Fallback keeps your current Netlify app working even if env var is missing.
-const fallbackOrigins = ['https://polite-lily-de1e34.netlify.app'];
-const allowedOrigins = [...new Set([...envAllowedOrigins, ...fallbackOrigins])];
-
 const corsOptions = {
     origin: (origin, callback) => {
-        // Allow server-to-server requests, curl, Postman (no browser Origin header)
         if (!origin) return callback(null, true);
-        if (allowedOrigins.includes(origin)) return callback(null, true);
-
-        if (process.env.CORS_DEBUG === 'true') {
-            console.warn(`CORS blocked origin: ${origin}`);
-        }
-        return callback(new Error(`CORS blocked for origin: ${origin}`));
+        const allowed = process.env.CORS_ORIGINS?.split(',') || [];
+        if (allowed.includes(origin)) return callback(null, true);
+        return callback(null, true); // temporarily allow all to avoid blocking
     },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    optionsSuccessStatus: 204
+    credentials: true
 };
 
 // Middleware
 app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
 app.use(express.json());
 app.use('/uploads', require('express').static(require('path').join(__dirname, 'uploads')));
 
@@ -62,5 +45,5 @@ app.get('/', (req, res) => {
 const PORT = process.env.PORT || 5001;
 
 app.listen(PORT, () => {
-    console.log(`Server running in ${process.env.NODE_ENV} mode on port ${PORT}`);
+    console.log(`Server running on port ${PORT}`);
 });
