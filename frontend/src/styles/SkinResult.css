@@ -1,0 +1,510 @@
+/* ============================================================
+   SkinResult.css — Haneura Skin Intelligence Report Page
+   ============================================================ */
+
+.skin-result-page {
+    min-height: 100vh;
+    background: var(--surface);
+}
+
+/* ── Page Header ─────────────────────────────────────────── */
+.result-header {
+    text-align: center;
+    padding: 0px 0 48px;
+}
+
+.result-header h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+    color: var(--dark);
+}
+
+.result-header p {
+    color: var(--light-text);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+/* ── Skin Profile Card ───────────────────────────────────── */
+.skin-profile-card {
+    margin-bottom: 64px;
+}
+
+.profile-card-inner {
+    background: #ffffff;
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Skin Type Badge */
+.skin-type-badge {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 32px;
+}
+
+.skin-type-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.skin-type-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+}
+
+/* Concerns */
+.concerns-section h4 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--light-text);
+    margin-bottom: 12px;
+}
+
+.concern-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.concern-pill {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(198, 167, 106, 0.12);
+    border: 1px solid var(--gold-light);
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: var(--transition);
+}
+
+.concern-pill:hover {
+    background: rgba(198, 167, 106, 0.22);
+    border-color: var(--gold);
+}
+
+/* Confidence Bar */
+.confidence-section {
+    padding-left: 40px;
+    border-left: 1px solid var(--border);
+}
+
+.confidence-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+}
+
+.confidence-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--light-text);
+}
+
+.confidence-value {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.confidence-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(198, 167, 106, 0.15);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-light), var(--gold));
+    border-radius: 999px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.confidence-note {
+    font-size: 13px;
+    color: var(--light-text);
+    line-height: 1.6;
+}
+
+/* ── Section Shared ──────────────────────────────────────── */
+.result-section {
+    margin-bottom: 72px;
+}
+
+.section-heading {
+    margin-bottom: 32px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-top: 6px;
+}
+
+/* ── Products Grid ───────────────────────────────────────── */
+.products-result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 32px;
+}
+
+.result-product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.result-product-image {
+    overflow: hidden;
+    border-radius: calc(var(--radius) - 2px);
+    margin-bottom: 16px;
+}
+
+.result-product-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.result-product-card:hover .result-product-image img {
+    transform: scale(1.04);
+}
+
+.result-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.result-skin-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-light);
+    padding: 3px 10px;
+    border-radius: 4px;
+    align-self: flex-start;
+}
+
+.result-product-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.result-product-info p {
+    font-size: 14px;
+    color: var(--light-text);
+    line-height: 1.5;
+    flex: 1;
+}
+
+.result-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-top: 8px;
+}
+
+/* ── Doctors Grid ────────────────────────────────────────── */
+.doctors-result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+}
+
+.result-doctor-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.result-doctor-image {
+    overflow: hidden;
+    border-radius: calc(var(--radius) - 2px);
+    margin-bottom: 16px;
+}
+
+.result-doctor-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.result-doctor-card:hover .result-doctor-image img {
+    transform: scale(1.04);
+}
+
+.result-doctor-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.result-doctor-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.result-specialization {
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.result-doctor-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--light-text);
+    margin-bottom: 8px;
+}
+
+.btn-book-consultation {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    background: var(--dark);
+    color: #ffffff;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    margin-top: auto;
+}
+
+.btn-book-consultation:hover {
+    background: var(--gold);
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+/* ── Journals Grid ───────────────────────────────────────── */
+.journals-result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+.result-journal-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.result-journal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.journal-category-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-light);
+    padding: 3px 10px;
+    border-radius: 4px;
+    align-self: flex-start;
+}
+
+.result-journal-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.4;
+}
+
+.journal-excerpt {
+    font-size: 14px;
+    color: var(--light-text);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.journal-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--light-text);
+    margin-top: auto;
+}
+
+.journal-author {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* ── CTA Row ─────────────────────────────────────────────── */
+.result-cta {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    padding: 48px 0 20px;
+    flex-wrap: wrap;
+}
+
+.btn-retake {
+    padding: 14px 32px;
+    border: 1px solid var(--gold);
+    color: var(--dark);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    background: transparent;
+}
+
+.btn-retake:hover {
+    background: var(--gold);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.btn-browse-doctors {
+    padding: 14px 32px;
+    background: var(--dark);
+    color: #ffffff;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+}
+
+.btn-browse-doctors:hover {
+    background: var(--gold);
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   Responsive — 320px (mobile)
+   ============================================================ */
+@media (max-width: 480px) {
+    .result-header h1 {
+        font-size: 28px;
+    }
+
+    .profile-card-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 24px;
+    }
+
+    .confidence-section {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding-top: 32px;
+    }
+
+    .skin-type-value {
+        font-size: 28px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .products-result-grid,
+    .doctors-result-grid,
+    .journals-result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-cta {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-retake,
+    .btn-browse-doctors {
+        text-align: center;
+    }
+}
+
+/* ============================================================
+   Responsive — 768px (tablet)
+   ============================================================ */
+@media (min-width: 768px) and (max-width: 1279px) {
+    .profile-card-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .products-result-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .doctors-result-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .journals-result-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================================
+   Responsive — 1280px (desktop)
+   ============================================================ */
+@media (min-width: 1280px) {
+    .result-header h1 {
+        font-size: 48px;
+    }
+
+    .products-result-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    .doctors-result-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .journals-result-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "skills": {
+    "full-stack": {
+      "source": "srbhr/resume-matcher",
+      "sourceType": "github",
+      "computedHash": "15d59be4bf02973f2bb4703d29cc62f4ae1e28f4f71272809faeafee77da0553"
+    },
+    "senior-backend": {
+      "source": "davila7/claude-code-templates",
+      "sourceType": "github",
+      "computedHash": "c15972382ed35ec141f419c3caec031156721d85b26c29fd22cd4cf9991acd7b"
+    },
+    "ugc-skincare": {
+      "source": "tfcbot/rawugc-skills",
+      "sourceType": "github",
+      "computedHash": "a8ab966df1830b251602fb17ea362284e4ec7022d4fb8d2bb8b2ae63afc7cb61"
+    },
+    "ui-ux-pro-max": {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github",
+      "computedHash": "4cfe5e95a230616c17d92b44e3cd37bae543ce087a7756a446a62f77d7c58a37"
+    }
+  }
+}
