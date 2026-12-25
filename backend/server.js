@@ -45,12 +45,11 @@ const corsOptions = {
     allowedHeaders: ['Content-Type', 'Authorization'],
 };
 
-// Apply CORS before every other middleware and route so OPTIONS preflight
-// requests are handled correctly by all routes.
+// Apply CORS before every other middleware and route.
+// The cors middleware automatically handles OPTIONS preflight requests —
+// no separate app.options() route is needed (and Express 5 rejects the
+// bare '*' wildcard that the cors docs show for Express 4).
 app.use(cors(corsOptions));
-
-// Explicitly handle OPTIONS preflight for all routes
-app.options('*', cors(corsOptions));
 
 // ---------------------------------------------------------------------------
 // Middleware
