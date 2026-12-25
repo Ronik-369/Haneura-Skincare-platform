@@ -17,6 +17,7 @@ if (!baseURL) {
 
 const API = axios.create({
     baseURL: baseURL || 'http://localhost:5001/api',
+    timeout: 30000, // 30s — covers Render free-tier cold start (~20-25s); fails fast after that
 });
 
 // Request interceptor — attach JWT token from localStorage

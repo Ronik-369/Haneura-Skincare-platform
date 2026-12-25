@@ -8,6 +8,7 @@ const Register = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -19,23 +20,30 @@ const Register = () => {
 
     const submitHandler = async (e) => {
         e.preventDefault();
+        setError('');
+        setLoading(true);
         try {
             const { data } = await API.post('/auth/register', { name, email, password });
             localStorage.setItem('userInfo', JSON.stringify(data));
             navigate('/user/dashboard');
         } catch (err) {
-            setError(err.response?.data?.message || 'Registration failed');
+            if (err.code === 'ECONNABORTED' || err.message?.includes('timeout')) {
+                setError('Server is waking up — please wait 20 seconds and try again.');
+            } else {
+                setError(err.response?.data?.message || 'Registration failed. Please try again.');
+            }
+        } finally {
+            setLoading(false);
         }
     };
 
     return (
         <div className="auth-container">
-            <video className="auth-video-bg" autoPlay muted loop playsInline>
+            <video className="auth-video-bg" autoPlay muted loop playsInline preload="none">
                 <source src="/login.mp4" type="video/mp4" />
             </video>
             <div className="auth-video-overlay" />
-            
-            {/* Animated Background Orbs */}
+
             <div className="auth-orb auth-orb-1" />
             <div className="auth-orb auth-orb-2" />
             <div className="auth-orb auth-orb-3" />
@@ -49,42 +57,46 @@ const Register = () => {
                 <form onSubmit={submitHandler}>
                     <div className="form-group">
                         <label>Full Name</label>
-                        <input 
-                            type="text" 
-                            value={name} 
+                        <input
+                            type="text"
+                            value={name}
                             onChange={(e) => setName(e.target.value)}
                             placeholder="Enter your full name"
-                            required 
+                            required
+                            disabled={loading}
                         />
                     </div>
 
                     <div className="form-group">
                         <label>Email</label>
-                        <input 
-                            type="email" 
-                            value={email} 
+                        <input
+                            type="email"
+                            value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="Enter your email"
-                            required 
+                            required
+                            disabled={loading}
                         />
                     </div>
 
                     <div className="form-group">
                         <label>Password</label>
-                        <input 
-                            type="password" 
-                            value={password} 
+                        <input
+                            type="password"
+                            value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            placeholder="Create a password"
-                            required 
+                            placeholder="Minimum 8 characters"
+                            required
+                            disabled={loading}
                         />
                     </div>
 
-                    <button 
-                        type="submit" 
+                    <button
+                        type="submit"
                         className="btn-primary"
+                        disabled={loading}
                     >
-                        Create Account
+                        {loading ? 'Creating Account...' : 'Create Account'}
                     </button>
                 </form>
 
