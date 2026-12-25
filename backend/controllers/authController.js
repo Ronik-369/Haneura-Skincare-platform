@@ -11,7 +11,7 @@ const generateToken = (id) => {
 // @access  Public
 const registerUser = async (req, res) => {
     try {
-        const { name, email, password, role } = req.body;
+        const { name, email, password } = req.body;
 
         // Validate input
         if (!name || !email || !password) {
@@ -32,7 +32,7 @@ const registerUser = async (req, res) => {
             name,
             email,
             password,
-            role: role || 'User'
+            role: 'User'  // always force User — Admins create Doctors via /api/admin/doctors
         });
 
         if (user) {
