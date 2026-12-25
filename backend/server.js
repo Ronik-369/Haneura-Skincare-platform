@@ -4,6 +4,7 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 
 // Auto-deploy verification test
+// Last deployed: keep-alive push
 
 // Load env vars before anything else
 dotenv.config();
