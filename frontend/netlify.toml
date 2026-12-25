@@ -1,0 +1,23 @@
+# Netlify deployment configuration for Haneura frontend
+# This file lives in the frontend/ directory which is the Netlify base directory.
+
+[build]
+  base    = ""           # relative to this file's location (frontend/)
+  command = "npm run build"
+  publish = "build"
+
+# SPA fallback — serve index.html for all routes so React Router handles them.
+# This is the same as the public/_redirects file but as TOML (both work;
+# netlify.toml takes precedence).
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# Security headers for production
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options        = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"

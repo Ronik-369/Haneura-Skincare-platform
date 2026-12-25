@@ -8,27 +8,59 @@ dotenv.config();
 
 const app = express();
 
-// CORS — reads allowed origins from CORS_ORIGINS env var (comma-separated)
-const corsOptions = {
-    origin: (origin, callback) => {
-        if (!origin) return callback(null, true);
-        const allowed = process.env.CORS_ORIGINS
-            ? process.env.CORS_ORIGINS.split(',').map((o) => o.trim())
-            : [];
-        if (allowed.length === 0 || allowed.includes(origin)) {
-            return callback(null, true);
-        }
-        return callback(null, true); // keep open during development; tighten in production
-    },
-    credentials: true,
+// ---------------------------------------------------------------------------
+// CORS
+// CORS_ORIGINS env var holds a comma-separated list of allowed origins.
+// In production (Render dashboard) set this to all trusted frontend domains.
+// Example:
+//   CORS_ORIGINS=https://polite-lily-de1e34.netlify.app,https://haneura-api.onrender.com,https://haneura.com,https://www.haneura.com
+//
+// If CORS_ORIGINS is not set at all (e.g. during local dev without .env),
+// the server allows all origins so development is not blocked.
+// ---------------------------------------------------------------------------
+const buildAllowedOrigins = () => {
+    const raw = process.env.CORS_ORIGINS;
+    if (!raw || raw.trim() === '') return [];          // empty → allow all (dev fallback)
+    return raw.split(',').map((o) => o.trim()).filter(Boolean);
 };
 
-// Middleware
+const corsOptions = {
+    origin: (origin, callback) => {
+        const allowed = buildAllowedOrigins();
+
+        // No origin = server-to-server or same-origin request → always allow
+        if (!origin) return callback(null, true);
+
+        // No list configured → allow all (local dev without CORS_ORIGINS set)
+        if (allowed.length === 0) return callback(null, true);
+
+        // Strict whitelist check in production
+        if (allowed.includes(origin)) return callback(null, true);
+
+        console.warn(`[CORS] Blocked origin: ${origin}`);
+        return callback(new Error(`CORS policy: origin ${origin} is not allowed`), false);
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+// Apply CORS before every other middleware and route so OPTIONS preflight
+// requests are handled correctly by all routes.
 app.use(cors(corsOptions));
+
+// Explicitly handle OPTIONS preflight for all routes
+app.options('*', cors(corsOptions));
+
+// ---------------------------------------------------------------------------
+// Middleware
+// ---------------------------------------------------------------------------
 app.use(express.json());
 app.use('/uploads', require('express').static(require('path').join(__dirname, 'uploads')));
 
+// ---------------------------------------------------------------------------
 // Routes
+// ---------------------------------------------------------------------------
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/doctors', require('./routes/doctorRoutes'));
 app.use('/api/consultations', require('./routes/consultationRoutes'));
@@ -44,14 +76,16 @@ app.get('/', (req, res) => {
     res.send('Haneura API is running...');
 });
 
-// Start HTTP server first so Render's port scanner detects the open port,
-// then connect to MongoDB. API routes that require DB will fail gracefully
-// until the connection is ready (which is milliseconds on a warm DB).
+// ---------------------------------------------------------------------------
+// Start server
+// Bind to 0.0.0.0 so Render's port scanner detects the open port.
+// Start listening BEFORE connecting to MongoDB so the port is immediately
+// available; DB-dependent routes handle their own connection-state errors.
+// ---------------------------------------------------------------------------
 const PORT = process.env.PORT || 5001;
 
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[Server] Running on port ${PORT}`);
+    console.log(`[Server] Running on port ${PORT} | NODE_ENV=${process.env.NODE_ENV || 'development'}`);
 });
 
-// Connect to MongoDB after the port is open
 connectDB();

@@ -1,7 +1,22 @@
 import axios from 'axios';
 
+// REACT_APP_API_URL is injected at build time by react-scripts.
+// - Local dev:  reads from frontend/.env  → http://localhost:5001/api
+// - Production: reads from frontend/.env.production → https://haneura-api.onrender.com/api
+//   (or from Netlify dashboard env var if set there)
+//
+// If the variable is somehow missing, we surface a clear warning instead of
+// silently hitting localhost (which would fail in production with no error message).
+const baseURL = process.env.REACT_APP_API_URL;
+if (!baseURL) {
+    console.error(
+        '[API] REACT_APP_API_URL is not set. ' +
+        'Add it to frontend/.env (local) or Netlify environment variables (production).'
+    );
+}
+
 const API = axios.create({
-    baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5001/api',
+    baseURL: baseURL || 'http://localhost:5001/api',
 });
 
 // Request interceptor — attach JWT token from localStorage
