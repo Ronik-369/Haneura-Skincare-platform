@@ -14,30 +14,33 @@ const app = express();
 // ---------------------------------------------------------------------------
 // CORS
 // CORS_ORIGINS env var holds a comma-separated list of allowed origins.
-// In production (Render dashboard) set this to all trusted frontend domains.
-// Example:
-//   CORS_ORIGINS=https://polite-lily-de1e34.netlify.app,https://haneura-api.onrender.com,https://haneura.com,https://www.haneura.com
-//
-// If CORS_ORIGINS is not set at all (e.g. during local dev without .env),
-// the server allows all origins so development is not blocked.
+// The Netlify frontend URL is baked in as a default so login works even
+// if the Render dashboard env var is missing or misconfigured.
+// To add more origins (e.g. haneura.com), set CORS_ORIGINS in Render dashboard:
+//   CORS_ORIGINS=https://polite-lily-de1e34.netlify.app,https://haneura.com,https://www.haneura.com
 // ---------------------------------------------------------------------------
+
+// Always-allowed origins — baked into code as safety net
+const HARDCODED_ORIGINS = [
+    'https://polite-lily-de1e34.netlify.app',
+    'http://localhost:3000',
+    'http://localhost:3001',
+];
+
 const buildAllowedOrigins = () => {
     const raw = process.env.CORS_ORIGINS;
-    if (!raw || raw.trim() === '') return [];          // empty → allow all (dev fallback)
-    return raw.split(',').map((o) => o.trim()).filter(Boolean);
+    const fromEnv = raw ? raw.split(',').map((o) => o.trim()).filter(Boolean) : [];
+    // Merge env-var origins with hardcoded defaults, deduplicated
+    return [...new Set([...HARDCODED_ORIGINS, ...fromEnv])];
 };
 
 const corsOptions = {
     origin: (origin, callback) => {
         const allowed = buildAllowedOrigins();
 
-        // No origin = server-to-server or same-origin request → always allow
+        // No origin = server-to-server or same-origin → always allow
         if (!origin) return callback(null, true);
 
-        // No list configured → allow all (local dev without CORS_ORIGINS set)
-        if (allowed.length === 0) return callback(null, true);
-
-        // Strict whitelist check in production
         if (allowed.includes(origin)) return callback(null, true);
 
         console.warn(`[CORS] Blocked origin: ${origin}`);
