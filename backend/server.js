@@ -76,6 +76,25 @@ app.get('/', (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
+// Global error handler
+// Catches errors thrown by middleware (including CORS rejections) and
+// returns a clean JSON response instead of an HTML stack trace.
+// Must be defined after all routes.
+// ---------------------------------------------------------------------------
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+    const status = err.status || err.statusCode || 500;
+
+    // CORS errors arrive with no status — detect them by message
+    if (err.message && err.message.startsWith('CORS policy:')) {
+        return res.status(403).json({ message: err.message });
+    }
+
+    console.error(`[Error] ${req.method} ${req.path} →`, err.message);
+    res.status(status).json({ message: err.message || 'Internal server error' });
+});
+
+// ---------------------------------------------------------------------------
 // Start server
 // Bind to 0.0.0.0 so Render's port scanner detects the open port.
 // Start listening BEFORE connecting to MongoDB so the port is immediately
