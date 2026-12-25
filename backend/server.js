@@ -3,6 +3,8 @@ const dotenv = require('dotenv');
 const cors = require('cors');
 const connectDB = require('./config/db');
 
+// Auto-deploy verification test
+
 // Load env vars before anything else
 dotenv.config();
 
